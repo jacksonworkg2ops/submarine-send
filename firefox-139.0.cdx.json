@@ -1,0 +1,68 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:915511fb-2971-5815-a61f-e7f02d83cc28",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-06-17T17:26:49+00:00",
+    "tools": [
+      {
+        "vendor": "Demo",
+        "name": "hand-authored-cyclonedx-demo",
+        "version": "0.1.0"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "name": "Firefox",
+      "version": "139.0",
+      "bom-ref": "pkg:generic/firefox@139.0?arch=amd64"
+    },
+    "properties": [
+      {
+        "name": "demo:ecr-id",
+        "value": "ECR-UC2-FIREFOX-139-2026-001"
+      },
+      {
+        "name": "demo:mbse-baseline-id",
+        "value": "MBSE-BASELINE-UC2-AFLOAT-2026-001"
+      },
+      {
+        "name": "demo:zarf-package-name",
+        "value": "mbse-zarf-mbse-airgap-demo"
+      },
+      {
+        "name": "demo:deployment-namespace",
+        "value": "mbse-zarf-demo"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "application",
+      "name": "Firefox",
+      "version": "139.0",
+      "bom-ref": "pkg:generic/firefox@139.0?arch=amd64",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "87f1b12aeddd86ff98fd5f603833068d854e2c9d9b05d3c4df5feb47dd2abf3b"
+        }
+      ],
+      "properties": [
+        {
+          "name": "demo:ecr-id",
+          "value": "ECR-UC2-FIREFOX-139-2026-001"
+        },
+        {
+          "name": "demo:mbse-baseline-id",
+          "value": "MBSE-BASELINE-UC2-AFLOAT-2026-001"
+        },
+        {
+          "name": "demo:artifact-path",
+          "value": "artifacts/firefox-139.0-dummy.bin"
+        }
+      ]
+    }
+  ]
+}

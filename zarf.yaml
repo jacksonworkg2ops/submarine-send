@@ -1,0 +1,22 @@
+kind: ZarfPackageConfig
+
+metadata:
+  name: c-drive-mount-build 
+  version: 1.0.0
+  description: "Packages Firefox ESR MSI installers and SBOM metadata for offline delivery"
+
+components:
+  - name: firefox-esr-installers
+    required: true
+    description: "Firefox ESR MSI installer ZIP and CycloneDX SBOM metadata"
+
+    actions:
+        onDeploy:
+          before:
+            - cmd: mkdir -p "/mnt/c/Users/G2 Ops/warhacker"
+    files:
+      - source: firefox-msi-installers-64-esr-20260617T195720Z-3-001.zip
+        target: /mnt/c/Users/G2 Ops/warhacker/firefox-msi-installers-64-esr-20260617T195720Z-3-001.zip
+
+      - source: firefox-139.0.cdx.json
+        target: /mnt/c/Users/G2 Ops/warhacker/firefox-139.0.cdx.json

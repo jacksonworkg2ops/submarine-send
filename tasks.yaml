@@ -1,0 +1,38 @@
+variables:
+  - name: WARHACKER_DIR
+    default: "/mnt/c/Users/G2 Ops/warhacker"
+
+  - name: EXTRACT_DIR
+    default: "/mnt/c/Users/G2 Ops/warhacker/extracted"
+
+tasks:
+  - name: default
+    actions:
+      - task: unzip-warhacker-zips
+
+  - name: unzip-warhacker-zips
+    actions:
+      - cmd: mkdir -p "${EXTRACT_DIR}"
+
+      - cmd: |
+          found_zip=false
+
+          for zip_file in "${WARHACKER_DIR}"/*.zip; do
+            if [ ! -f "$zip_file" ]; then
+              continue
+            fi
+
+            found_zip=true
+            zip_name="$(basename "$zip_file" .zip)"
+            target_dir="${EXTRACT_DIR}/${zip_name}"
+
+            echo "Unzipping: $zip_file"
+            echo "Target: $target_dir"
+
+            mkdir -p "$target_dir"
+            unzip -o "$zip_file" -d "$target_dir"
+          done
+
+          if [ "$found_zip" = false ]; then
+            echo "No ZIP files found in ${WARHACKER_DIR}"
+          fi

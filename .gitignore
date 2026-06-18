@@ -1,3 +1,4 @@
 .pem
 cosign.key
 cosign.pub
+*.tar.zst
